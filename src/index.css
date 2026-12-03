@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --dark: #020610;
+  --light: #e9edf5;
+  --ink: #070d1c;
+  --accent: #1e3a8a;
+  --grey: #b9c0cf;
+  --gold: #b89b5e;
+  --card-bg: #00030e;
+  --body-copy: #4d5568;
+  --s: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
+  color: #ffffff;
+  font-family: 'Tajawal', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.stage-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.store-open {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: auto;
+}
+
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Tajawal', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 4-Section Scripted Stage ===== */
+.sapheira-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--dark);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sapheira-sec {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.sapheira-sec.sec-dark {
+  background: var(--dark);
+  color: #ffffff;
+}
+
+.sapheira-sec.sec-light {
+  background: var(--light);
+  color: var(--ink);
+}
+
+.sapheira-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  direction: ltr;
+}
+
+.sapheira-top {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sapheira-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9;
+  pointer-events: auto;
+}
+
+/* Ghost word gradient */
+.sapheira-ghost {
+  background: linear-gradient(180deg, #3a74ff 0%, #2350d8 45%, #17307e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero ring glow */
+.sapheira-glow {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  left: 49.5%;
+  top: 39%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(46, 104, 255, 0.9) 0%,
+    rgba(37, 99, 235, 0.45) 45%,
+    rgba(30, 64, 175, 0.12) 72%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* Hero ring mirrored reflection */
+.sapheira-reflection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateY(30%) scaleY(-0.55);
+  opacity: 0.32;
+  filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 34%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 34%);
+  pointer-events: none;
+}
+
+/* Box front lip clipped at 57.6% */
+.sapheira-box-lip {
+  clip-path: inset(57.6% 0 0 0);
+  -webkit-clip-path: inset(57.6% 0 0 0);
+}
+
+/* Card photo radial fade */
+.sapheira-card-photo {
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+}
+
+/* Custom sleek scrollbar for storefront & drawers */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050a18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f5bd6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
